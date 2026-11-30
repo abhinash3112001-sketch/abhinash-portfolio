@@ -90,9 +90,9 @@ h1{font-size:clamp(36px,10.6cqi,100px)}
 .chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);box-shadow:none}
 
 /* work grid */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:clamp(14px,2vw,26px);grid-auto-flow:dense}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:clamp(14px,2vw,26px)}
 .card{grid-column:span 4;grid-row:span 2;position:relative;display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
-.card.wide{grid-column:span 8}.card.tall{grid-row:span 3}
+.card.wide{grid-column:span 8}.card.full{grid-column:1/-1}.card.tall{grid-row:span 3}
 .card .pic{position:relative;flex:1;border-radius:6px;overflow:visible;background:var(--card)}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
 .card .pic::after{content:"";position:absolute;inset:-6px;border:1.5px solid var(--blue);border-radius:9px;opacity:0;transition:opacity .2s,inset .25s;pointer-events:none}
@@ -106,7 +106,8 @@ h1{font-size:clamp(36px,10.6cqi,100px)}
 .card[hidden]{display:none}
 
 /* about */
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about .wrap{display:block}
+.about .wrap>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);align-items:start;margin-top:clamp(24px,3vw,40px)}
 .about p.lead{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.035em;line-height:1.25;margin:22px 0 0;max-width:30ch}
 .panel{background:var(--card);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
 .panel h4{margin:0;padding:12px 16px;font:500 12.5px var(--mono);color:var(--soft);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
@@ -114,7 +115,7 @@ h1{font-size:clamp(36px,10.6cqi,100px)}
 .panel li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;font-size:15.5px}
 .panel li:hover{background:var(--hl)}
 .panel li svg{flex:none;color:var(--soft)}
-.panel+.panel{margin-top:16px}
+.panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* experience */
 .hist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -157,6 +158,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media (max-width:600px){.gal.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gal.masonry{display:block;columns:3 240px;column-gap:clamp(12px,2vw,22px)}
 .gal.masonry img{margin-bottom:clamp(12px,2vw,22px);break-inside:avoid}
+.subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:8px}
+.subcard{display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.subcard .pic{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--card)}
+.subcard .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.subcard:hover .pic img{transform:scale(1.04)}
+.subcard .pic::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 0 var(--blue);transition:box-shadow .2s}
+.subcard:hover .pic::after,.subcard:focus-visible .pic::after{box-shadow:inset 0 0 0 2px var(--blue)}
+.subcard .cap{display:flex;justify-content:space-between;gap:12px;padding-top:12px;align-items:baseline;flex-wrap:wrap}
+.subcard .ttl{font-size:21px;font-weight:600;letter-spacing:-.035em}
+.subcard .cap>span:last-child{color:var(--soft);font-size:14.5px}
+.back{border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px;margin-bottom:20px}
+.back:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+@media (max-width:700px){.subgrid{grid-template-columns:minmax(0,1fr)}}
+.sub{margin-top:clamp(40px,6vw,80px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--line)}
+.sub h3{margin:0 0 8px;font-size:clamp(28px,3.4vw,46px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.sub p{color:var(--soft);margin:0 0 22px;max-width:60ch;font-size:18px;line-height:1.5;letter-spacing:-.01em}
 .gal.stack{grid-template-columns:minmax(0,1fr)}
 .gal.stack img{width:auto;max-width:100%;margin:0 auto}
 .gal.vids{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
@@ -175,10 +192,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 /* responsive */
 @media (max-width:900px){
-  .hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+  .about .wrap>div:last-child{grid-template-columns:minmax(0,1fr)}
   .me{width:calc(100% + 2*max(5vw,18px));margin:16px calc(-1*max(5vw,18px)) 0}
   .introband .wrap{grid-template-columns:minmax(0,1fr)}
   .card,.card.wide{grid-column:span 6}
+  .card.full{grid-column:1/-1}
   .hist li{grid-template-columns:minmax(0,1fr)}
   .hist .note{text-align:left}
 }
@@ -186,7 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   body{font-size:16px}
   .nav nav a:not(.keep){display:none}
   .grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
-  .card,.card.wide,.card.tall{grid-column:1/-1;grid-row:auto}
+  .card,.card.wide,.card.tall,.card.full{grid-column:1/-1;grid-row:auto}
   .card .pic{flex:none;aspect-ratio:4/3}
   .gal{grid-template-columns:minmax(0,1fr)}
   .sel{white-space:normal}
@@ -274,7 +293,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P = (S.projects || []).filter(p => !p.hidden);
+const WORK = (S.projects || []).filter(p => !p.hidden);
+const MODELS = (S.models || []).filter(p => !p.hidden);
+const P = WORK.concat(MODELS);
 const byId = id => P.find(p => p.id === id);
 const safeHash = (a, b, h) => { try { history.replaceState(a, b, h); } catch { } };
 
@@ -324,13 +345,14 @@ if (S.hero?.photo) {
 /* filters + grid */
 const filters = S.filters || ['All'];
 let active = 'All';
-$('chips').innerHTML = filters.filter(f => f === 'All' || P.some(p => p.category === f))
+$('chips').innerHTML = filters.filter(f => f === 'All' || WORK.some(p => p.category === f))
   .map(f => `<button class="chip" type="button" aria-pressed="${f === active}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
-$('grid').innerHTML = P.map(p => `
+const cardHTML = p => `
   <button class="card ${esc(p.size)}" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" data-cur="open">
-    <span class="pic"><span class="fname">⌗ ${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" loading="lazy"></span>
+    <span class="pic"><span class="fname">⌗ ${esc(p.title)}</span><img src="${esc(p.cover)}" alt="" loading="lazy"${p.coverPos ? ` style="object-position:${esc(p.coverPos)}"` : ''}></span>
     <span class="cap"><span class="ttl">${esc(p.title)}</span><span>${esc(p.type)}</span></span>
-  </button>`).join('');
+  </button>`;
+$('grid').innerHTML = WORK.map(cardHTML).join('');
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   active = b.dataset.f;
@@ -362,6 +384,26 @@ $('copy').addEventListener('click', async () => {
 /* project sheet */
 const sheet = $('sheet');
 let cur = -1, lastFocus = null;
+function galHTML(title, layout, imgs) {
+  return `<div class="gal${imgs.some(x => x && x.video) ? ' vids' : ''}${['feed','masonry','stack'].includes(layout) ? ' ' + layout : ''}">${imgs.map((it, k) => {
+    const x = typeof it === 'string' ? { img: it } : (it || {});
+    if (x.video) return `<a class="vid" href="${esc(x.video)}" target="_blank" rel="noopener" data-cur="play" aria-label="Play ${esc(x.label || 'video')}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="play"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l18 10L2 22z" fill="#fff"/></svg></span>${x.label ? `<span class="vl">${esc(x.label)} ↗</span>` : ''}</a>`;
+    return `<img src="${esc(x.img)}" alt="${esc(title)} image ${k + 1}" loading="lazy" ${!layout && (k === 0 || imgs.length === 1) ? 'class="full"' : ''}>`;
+  }).join('')}</div>`;
+}
+function renderSub(i, si) {
+  const p = P[i], sec = p.sections[si];
+  $('crumb').textContent = '⌗ work / ' + p.title + ' / ' + sec.title;
+  $('sbody').innerHTML = `
+    <button class="back" type="button" id="subBack">← ${esc(p.title)}</button>
+    <h2 class="big stitle" id="sTitle">${esc(sec.title)}</h2>
+    ${sec.type || sec.tools ? `<div class="meta">${sec.type ? `<div><small>Type</small>${esc(sec.type)}</div>` : ''}${sec.tools ? `<div><small>Tools</small>${esc(sec.tools)}</div>` : ''}</div>` : ''}
+    ${sec.text ? `<p class="stext">${rich(sec.text)}</p>` : ''}
+    ${(sec.links || []).length ? `<div class="slinks">${sec.links.map(l => `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <i>↗</i></a>`).join('')}</div>` : ''}
+    ${galHTML(sec.title, sec.layout, sec.images || [])}`;
+  $('subBack').addEventListener('click', () => render(i));
+  sheet.scrollTop = 0;
+}
 function render(i) {
   const p = P[i]; cur = i;
   $('crumb').textContent = '⌗ work / ' + p.title;
@@ -371,17 +413,15 @@ function render(i) {
     <div class="meta">
       <div><small>Type</small>${esc(p.type)}</div>
       <div><small>Category</small>${esc(p.category)}</div>
-      <div><small>Tools</small>${esc(p.tools)}</div>
+      ${p.tools ? `<div><small>Tools</small>${esc(p.tools)}</div>` : ''}
     </div>
     <p class="stext">${rich(p.text)}</p>
     ${(p.links || []).length ? `<div class="slinks">${p.links.map(l => `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <i>↗</i></a>`).join('')}</div>` : ''}
-    <div class="gal${imgs.some(x => x && x.video) ? ' vids' : ''}${['feed','masonry','stack'].includes(p.layout) ? ' ' + p.layout : ''}">${imgs.map((it, k) => {
-      const x = typeof it === 'string' ? { img: it } : (it || {});
-      if (x.video) return `<a class="vid" href="${esc(x.video)}" target="_blank" rel="noopener" data-cur="play" aria-label="Play ${esc(x.label || 'video')}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="play"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l18 10L2 22z" fill="#fff"/></svg></span>${x.label ? `<span class="vl">${esc(x.label)} ↗</span>` : ''}</a>`;
-      return `<img src="${esc(x.img)}" alt="${esc(p.title)} image ${k + 1}" loading="lazy" ${!p.layout && (k === 0 || imgs.length === 1) ? 'class="full"' : ''}>`;
-    }).join('')}</div>`;
+    ${galHTML(p.title, p.layout, imgs)}
+    ${p.sections ? `<div class="subgrid">${p.sections.map((sec, si) => `<button class="subcard" type="button" data-si="${si}" data-cur="open"><span class="pic"><img src="${esc(sec.cover || (sec.images || [])[0] || '')}" alt="" loading="lazy"></span><span class="cap"><span class="ttl">${esc(sec.title)}</span><span>${esc(sec.type || ((sec.images || []).length + ' renders'))}</span></span></button>`).join('')}</div>` : ''}`;
+  $('sbody').querySelectorAll('.subcard').forEach(b => b.addEventListener('click', () => renderSub(i, +b.dataset.si)));
   // tall images (long PDFs / phone posts) look better full width
-  $('sbody').querySelectorAll('.gal>img').forEach(im => im.addEventListener('load', () => { if (!p.layout && im.naturalHeight / im.naturalWidth > 2.2) im.classList.add('full'); }));
+  $('sbody').querySelectorAll('.gal>img').forEach(im => im.addEventListener('load', () => { if (!p.layout && !p.sections && im.naturalHeight / im.naturalWidth > 2.2) im.classList.add('full'); }));
   sheet.scrollTop = 0;
 }
 function openP(id) {
