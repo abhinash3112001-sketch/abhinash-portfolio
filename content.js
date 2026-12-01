@@ -56,11 +56,60 @@ window.SITE = {
      images:   pictures shown when someone opens the project
                (for a video, write { img: 'images/x.jpg', video: 'link', label: 'Name' })
      links:    optional buttons (PDFs, videos on Drive, Behance…)        */
-  filters: ['All', 'Branding', 'Packaging', 'Social', '3D & Motion', 'Web', 'Illustration', 'Photography'],
+  filters: ['All', 'Ad banners', 'Branding', 'Packaging', 'Social', '3D & Motion', 'Web', 'Illustration', 'Photography'],
 
   projects: [
     {
+      id: 'flipkart',
+      glass: ['#ef6a1b', '#ffb27a', '#fff4ec', '#3d1a06'],   // thumbnail colours: blob 1, blob 2, background, text
+      title: 'Flipkart',
+      category: 'Ad banners',
+      type: 'Ad banners · festive sales 2026',
+      year: '2026',
+      size: 'full',
+      cover: 'images/fk-03.jpg',
+      coverPos: 'center',
+      text: 'Ad banners designed on contract at Flipkart for brands advertising during the 2026 festive sales, including Big Billion Days and Big Bang Diwali. Brands include Ray-Ban Meta, Lakmé, vivo, Godrej, Plum, Maggi, Noise and Scapia, across hero banners, cards and strips in many sizes.',
+      tools: 'Figma, Photoshop',
+      layout: 'masonry',
+      images: [
+        'images/fk-01.jpg',
+        'images/fk-03.jpg',
+        'images/fk-04.jpg',
+        'images/fk-05.jpg',
+        'images/fk-06.jpg',
+        'images/fk-07.jpg',
+        'images/fk-08.jpg',
+        'images/fk-09.jpg',
+        'images/fk-10.jpg',
+        'images/fk-11.jpg',
+        'images/fk-12.jpg',
+        'images/fk-20.jpg',
+        'images/fk-21.jpg',
+        'images/fk-22.jpg',
+        'images/fk-23.jpg',
+        'images/fk-27.jpg',
+        'images/fk-30.jpg',
+        'images/fk-02.jpg',
+        'images/fk-14.jpg',
+        'images/fk-15.jpg',
+        'images/fk-16.jpg',
+        'images/fk-17.jpg',
+        'images/fk-18.jpg',
+        'images/fk-19.jpg',
+        'images/fk-25.jpg',
+        'images/fk-26.jpg',
+        'images/fk-13.jpg',
+        'images/fk-24.jpg',
+        'images/fk-28.jpg',
+        'images/fk-29.jpg',
+        'images/fk-31.jpg',
+      ],
+      links: [],
+    },
+    {
       id: 'highlander',
+      glass: ['#2b3a4a', '#9fb3c8', '#eef1f5', '#111b25'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'Highlander',
       category: '3D & Motion',
       type: '3D CGI videos',
@@ -80,6 +129,7 @@ window.SITE = {
     },
     {
       id: 'vishudh',
+      glass: ['#8c1d2c', '#e7a74a', '#f8ece6', '#3a0c13'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'Vishudh',
       category: 'Social',
       type: 'Social media creatives',
@@ -112,6 +162,7 @@ window.SITE = {
     },
     {
       id: 'product-packaging',
+      glass: ['#f06292', '#ffc1d3', '#fff0f4', '#5a1630'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'Product-Packaging Design',
       category: 'Packaging',
       type: 'Packaging design',
@@ -141,6 +192,7 @@ window.SITE = {
     },
     {
       id: 'brand-design',
+      glass: ['#c9962b', '#2a2118', '#f6eedc', '#2a2118'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'Brand Design',
       category: 'Branding',
       type: 'Logos & brand identities',
@@ -247,6 +299,7 @@ window.SITE = {
     },
     {
       id: 'minus-zero',
+      glass: ['#2747ff', '#0b1240', '#e9eeff', '#0b1240'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'Minus Zero Robotics',
       category: 'Social',
       type: 'Social media & event collateral',
@@ -260,6 +313,7 @@ window.SITE = {
     },
     {
       id: 'iv-homes',
+      glass: ['#3d8bd4', '#8cc47a', '#ecf5fa', '#10324f'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'IV Homes',
       category: 'Web',
       type: 'Landing page',
@@ -273,6 +327,7 @@ window.SITE = {
     },
     {
       id: 'other-works',
+      glass: ['#18c4c9', '#ff7a59', '#e9fafa', '#0b3b3c'],   // thumbnail colours: blob 1, blob 2, background, text
       title: 'Other Works',
       category: 'Illustration',
       type: 'Illustration & photography',
@@ -317,6 +372,7 @@ window.SITE = {
     },
     {
       id: '3d-modeling',
+      glass: ['#b3242c', '#7a7f87', '#f1f1f1', '#2a1213'],   // thumbnail colours: blob 1, blob 2, background, text
       title: '3D Modeling',
       category: '3D & Motion',
       type: '3D models & scenes',
@@ -340,7 +396,7 @@ window.SITE = {
             'images/pf-w3d-20.jpg',
             'images/pf-w3d-22.jpg',
             'images/pf-w3d-25.jpg',
-            'https://lh3.googleusercontent.com/d/1PcmPJfMgdv76MQxyvqA430fFDimgqTND=w1600',
+            'images/pf-w3d-19.jpg',
             'images/pf-w3d-21.jpg',
             'images/pf-w3d-23.jpg',
             'images/pf-w3d-17.jpg',
@@ -352,7 +408,7 @@ window.SITE = {
           text: 'A Toyota AE86 modelled and rendered in a studio setup.',
           layout: 'masonry',
           images: [
-            'https://lh3.googleusercontent.com/d/12KmE-sjCtw0cHv6Z5LUZwb4hhEtMXaKs=w1600',
+            'images/pf-w3d-3.jpg',
             'images/pf-w3d-26.jpg',
             'images/pf-w3d-27.jpg',
             'images/pf-w3d-28.jpg',
