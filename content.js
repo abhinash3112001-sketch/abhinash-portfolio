@@ -290,7 +290,7 @@ window.SITE = {
           cover: 'images/glint-1.jpg',
           text: 'Identity for a wedding photography studio. The mark folds a ring and a camera lens into one line drawing, carried onto cards, merch and the office wall.',
           tools: 'Illustrator, Photoshop',
-          images: ['images/glint-4.jpg', 'images/glint-1.jpg', 'images/glint-2.jpg', 'images/glint-3.jpg'],
+          images: ['images/glint-1.jpg', 'images/glint-2.jpg', 'images/glint-3.jpg', 'images/glint-4.jpg'],
           links: [],
         },
       ],
