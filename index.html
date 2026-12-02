@@ -191,7 +191,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--blue)}
 .gal img.full{grid-column:1/-1}
 .gal.feed{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gal.feed img{aspect-ratio:4/5;object-fit:cover}
-@media (max-width:600px){.gal.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal.posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.posts img{aspect-ratio:1;object-fit:cover}
+@media (max-width:600px){.gal.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.posts{gap:8px}}
 .gal.masonry{display:block;columns:3 240px;column-gap:clamp(12px,2vw,22px)}
 .gal.masonry img{margin-bottom:clamp(12px,2vw,22px);break-inside:avoid}
 .subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:8px}
@@ -451,7 +453,7 @@ $('copy').addEventListener('click', async () => {
 const sheet = $('sheet');
 let cur = -1, lastFocus = null;
 function galHTML(title, layout, imgs) {
-  return `<div class="gal${imgs.some(x => x && x.video) ? ' vids' : ''}${['feed','masonry','stack'].includes(layout) ? ' ' + layout : ''}">${imgs.map((it, k) => {
+  return `<div class="gal${imgs.some(x => x && x.video) ? ' vids' : ''}${['feed','masonry','stack','posts'].includes(layout) ? ' ' + layout : ''}">${imgs.map((it, k) => {
     const x = typeof it === 'string' ? { img: it } : (it || {});
     if (x.video) return `<a class="vid" href="${esc(x.video)}" target="_blank" rel="noopener" data-cur="play" aria-label="Play ${esc(x.label || 'video')}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="play"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l18 10L2 22z" fill="#fff"/></svg></span>${x.label ? `<span class="vl">${esc(x.label)} ↗</span>` : ''}</a>`;
     return `<img src="${esc(x.img)}" alt="${esc(title)} image ${k + 1}" loading="lazy" ${!layout && (k === 0 || imgs.length === 1) ? 'class="full"' : ''}>`;
