@@ -41,8 +41,8 @@ window.SITE = {
   links: [
     { label: 'Behance',   url: 'https://www.behance.net/abhinashas' },
     { label: 'LinkedIn',  url: 'https://www.linkedin.com/in/abhinash-a-s-6009a41ba/' },
-    { label: 'Instagram', url: 'https://www.instagram.com/_i6_turbo' },
-    { label: 'Résumé',    url: 'https://drive.google.com/file/d/1d0cwepWQnXyvZjlMWwomY-LgtRu82k_S/view' },
+    { label: 'Instagram', url: 'https://www.instagram.com/antilag__/' },
+    { label: 'Résumé',    url: 'files/Abhinash_A_S_Resume_December_2026.pdf' },
   ],
 
   /* ---------- Scrolling strip of places you worked ---------- */
